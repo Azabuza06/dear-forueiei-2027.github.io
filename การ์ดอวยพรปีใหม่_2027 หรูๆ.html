@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 | สวัสดีปีใหม่ 2570</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mali (Cute Thai), Cinzel Decorative & Great Vibes (Luxury English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Setup & Fonts */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(ellipse at bottom, #1b1736 0%, #090814 55%, #020205 100%);
+            color: #ffffff;
+            font-family: 'Mali', cursive, 'Sarabun', sans-serif;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* Luxury Fonts */
+        .font-luxury {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive, serif;
+        }
+
+        .font-cute {
+            font-family: 'Mali', cursive, sans-serif;
+        }
+
+        /* Metallic Gold Text Effect */
+        .gold-text {
+            background: linear-gradient(
+                135deg,
+                #bf953f 0%,
+                #fcf6ba 25%,
+                #b38728 50%,
+                #fbf5b7 75%,
+                #aa771c 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 4px 18px rgba(252, 246, 186, 0.35));
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Soft Glow Text for Scene 1 */
+        .glow-cute {
+            text-shadow:
+                0 0 12px rgba(255, 224, 130, 0.8),
+                0 0 28px rgba(255, 167, 38, 0.5),
+                0 0 45px rgba(255, 112, 67, 0.3);
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Scene Transitions */
+        .scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            opacity: 0;
+            transition: opacity 1.4s ease, transform 1.4s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .scene.active {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Glassmorphism Greeting Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(20, 16, 42, 0.65) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(252, 246, 186, 0.45);
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                inset 0 0 30px rgba(252, 246, 186, 0.12);
+        }
+
+        /* Luxury Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #fcf6ba 50%, #b38728 100%);
+            background-size: 200% auto;
+            color: #1f1600;
+            box-shadow:
+                0 8px 25px rgba(212, 175, 55, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(252, 246, 186, 0.55);
+        }
+
+        .btn-gold:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Subtle Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Twinkling Hint */
+        .pulse-soft {
+            animation: pulseSoft 2s infinite;
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
+
+        /* Touch Ripple Sparkle Effect */
+        .sky-ripple {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(252, 246, 186, 0.9);
+        /* Scene 2 Staggered Smooth Reveal Animations (Slower & Calmer) */
+        .scene2-item {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+
+        #scene2.active .scene2-step-1 {
+            animation: s2GlideUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        #scene2.active .scene2-step-2 {
+            animation: s2ScaleSparkle 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards,
+                       shine 4s linear infinite;
+        }
+
+        #scene2.active .scene2-step-3 {
+            animation: s2ButtonRise 2.0s cubic-bezier(0.22, 1, 0.36, 1) 3.4s forwards;
+        }
+
+        /* Scene 1 & Scene 3 Gentle Entrance Animations */
+        .scene1-reveal,
+        .scene3-reveal {
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+
+        #scene1.active .scene1-reveal {
+            animation: gentleFadeUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        #scene3.active .scene3-reveal {
+            animation: gentleFadeUp 2.0s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        @keyframes gentleFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes s2ScaleSparkle {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(22px);
+                filter: drop-shadow(0 0 0 rgba(252, 246, 186, 0)) blur(3px);
+            }
+            60% {
+                opacity: 1;
+                filter: drop-shadow(0 4px 28px rgba(252, 246, 186, 0.7)) blur(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: drop-shadow(0 4px 18px rgba(252, 246, 186, 0.35)) blur(0);
+            }
+        }
+
+        @keyframes s2ButtonRise {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Fireworks & Stars Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Sound Toggle Button (Top Right) -->
+    <button id="soundToggle" type="button" aria-label="เปิด/ปิดเสียง"
+        class="fixed top-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-yellow-200/30 text-yellow-100 text-xs sm:text-sm font-cute transition cursor-pointer shadow-lg">
+        <span id="soundIcon">🔇</span>
+        <span id="soundLabel">เปิดเสียงพลุ</span>
+    </button>
+
+    <!-- Tap Hint (Bottom Center) -->
+    <div class="fixed bottom-3 left-0 right-0 z-20 text-center pointer-events-none">
+        <p class="text-[11px] sm:text-xs text-yellow-100/65 font-cute pulse-soft">
+            ✨ แตะที่ว่างบนท้องฟ้าเพื่อจุดพลุเล่นได้นะ ✨
+        </p>
+    </div>
+
+    <!-- ================= SCENE 1: ดูพลุกันนะ ================= -->
+    <section id="scene1" class="scene active">
+        <div class="scene1-reveal text-center max-w-lg mx-auto px-4">
+            <div class="text-5xl sm:text-6xl mb-4 animate-bounce">🎆</div>
+            <h1 class="text-4xl sm:text-6xl font-bold text-yellow-100 glow-cute mb-6 tracking-wide">
+                ดูพลุกันนะ
+            </h1>
+            <p class="text-sm sm:text-base text-yellow-100/80 mb-8 font-cute">
+                กำลังจะเริ่มการแสดงพลุใน <span id="countdownNum" class="font-bold text-yellow-300">4</span> วินาที...
+            </p>
+            <button id="skipToScene2Btn" type="button"
+                class="px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-yellow-200/40 text-yellow-100 text-sm sm:text-base font-cute transition cursor-pointer shadow-md">
+                ไปต่อเลย ➜
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= SCENE 2: Happy New Year 2027 ================= -->
+    <section id="scene2" class="scene">
+        <div class="text-center max-w-3xl mx-auto px-4">
+            <p class="scene2-item scene2-step-1 font-script text-3xl sm:text-5xl text-yellow-200/95 mb-2 drop-shadow-md">
+                Wishing You a Sparkling
+            </p>
+            <h1 class="scene2-item scene2-step-1 font-luxury text-4xl sm:text-6xl md:text-7xl font-black gold-text leading-tight mb-3 tracking-wider">
+                Happy New Year
+            </h1>
+            <div class="scene2-item scene2-step-2 font-luxury text-5xl sm:text-7xl md:text-8xl font-black gold-text tracking-widest mb-10">
+                2027
+            </div>
+
+            <!-- Button to Open Card -->
+            <div class="scene2-item scene2-step-3 inline-block">
+                <button id="openCardBtn" type="button"
+                    class="btn-gold px-8 py-4 rounded-2xl text-lg sm:text-xl font-bold font-cute inline-flex items-center gap-3">
+                    <span>💌</span>
+                    <span>เปิดการ์ดอวยพร</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SCENE 3: การ์ดอวยพร ================= -->
+    <section id="scene3" class="scene overflow-y-auto py-6">
+        <div class="glass-card card-content scene3-reveal rounded-3xl p-5 sm:p-8 max-w-xl w-full mx-auto my-auto text-center relative overflow-y-auto max-h-[90vh]">
+            <!-- Decorative Top Accent -->
+            <div class="w-16 h-1 bg-gradient-to-r from-transparent via-yellow-300 to-transparent mx-auto mb-3 rounded-full"></div>
+
+            <div class="text-xs sm:text-sm uppercase tracking-[0.25em] text-yellow-200/90 font-luxury mb-1">
+                Happy New Year 2027
+            </div>
+            <div class="text-2xl sm:text-3xl mb-3">🥂✨</div>
+
+            <!-- Compact Embedded Tenor GIF -->
+            <div class="mx-auto mb-4 w-full max-w-[130px] sm:max-w-[140px] max-h-[130px] sm:max-h-[140px] rounded-2xl overflow-hidden border border-yellow-200/40 shadow-[0_0_20px_rgba(252,246,186,0.25)] bg-black/25 flex items-center justify-center">
+                <div class="tenor-gif-embed w-full" data-postid="10869279213659742484" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                    <a href="https://tenor.com/view/h%C3%AAn-gif-10869279213659742484">Hên GIF</a>from <a href="https://tenor.com/search/h%C3%AAn-gifs">Hên GIFs</a>
+                </div>
+            </div>
+
+            <!-- Exact Greeting Message (100% Visible) -->
+            <div class="bg-black/25 rounded-2xl p-4 sm:p-6 border border-yellow-200/25 mb-5 shadow-inner">
+                <p class="font-cute text-base sm:text-xl text-white leading-relaxed sm:leading-loose font-medium">
+                    “สวัสดีปีใหม่ 2570 ขอให้ปีนี้ใจดีกับแกมากๆ มีความสุขเยอะๆ สุขภาพร่างกายแข็งแรง ยิ้มให้กว้างๆ และสมหวังตามความตั้งใจนะ🫶🏻😸”
+                </p>
+            </div>
+
+            <!-- Decorative Bottom Line -->
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-yellow-200/60 to-transparent mx-auto mb-4"></div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="extraFireworksBtn" type="button"
+                    class="px-6 py-3 rounded-xl text-base sm:text-lg font-bold font-cute inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer border border-white/30">
+                    <span>จุดพลุเพิ่ม🎉</span>
+                </button>
+                <button id="replayBtn" type="button"
+                    class="btn-gold px-7 py-3 rounded-xl text-base sm:text-lg font-bold font-cute inline-flex items-center gap-2">
+                    <span>🎆</span>
+                    <span>ดูพลุอีกครั้ง</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ==========================================
+            // 1. Safe Web Audio API Sound Engine
+            // ==========================================
+            let audioCtx = null;
+            let soundEnabled = false;
+
+            const soundToggleBtn = document.getElementById("soundToggle");
+            const soundIcon = document.getElementById("soundIcon");
+            const soundLabel = document.getElementById("soundLabel");
+
+            function initAudio() {
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (audioCtx && audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                    }
+                } catch (e) {
+                    // Fail silently if audio is blocked
+                }
+            }
+
+            function playFireworkBoom() {
+                if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(110 + Math.random() * 50, now);
+                    osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
+
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } catch (e) {
+                    // Ignore audio errors
+                }
+            }
+
+            function playSparkleChime() {
+                if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
+                try {
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    const now = audioCtx.currentTime;
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.6);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.65);
+                    });
+                } catch (e) {
+                    // Ignore audio errors
+                }
+            }
+
+            soundToggleBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) {
+                    initAudio();
+                    soundIcon.textContent = "🔊";
+                    soundLabel.textContent = "ปิดเสียงพลุ";
+                    playSparkleChime();
+                } else {
+                    soundIcon.textContent = "🔇";
+                    soundLabel.textContent = "เปิดเสียงพลุ";
+                }
+            });
+
+            // ==========================================
+            // 2. Fireworks & Stars Canvas Engine
+            // ==========================================
+            const canvas = document.getElementById("fireworksCanvas");
+            const ctx = canvas.getContext("2d");
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let stars = [];
+            let rockets = [];
+            let particles = [];
+
+            const palette = [
+                "#FFD700", // Gold
+                "#FF6B81", // Rose Pink
+                "#70A1FF", // Sky Blue
+                "#2ED573", // Emerald
+                "#ECCC68", // Warm Champagne
+                "#FFA502", // Amber
+                "#FFFFFF", // Starlight White
+                "#C56CF0"  // Soft Violet
+            ];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                createStars();
+            }
+
+            function createStars() {
+                stars = [];
+                const count = Math.min(120, Math.floor((width * height) / 9000));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.6 + 0.3,
+                        alpha: Math.random(),
+                        speed: Math.random() * 0.02 + 0.005
+                    });
+                }
+            }
+
+            function launchRocket(targetX, targetY) {
+                const startX = width * (0.2 + Math.random() * 0.6);
+                const startY = height;
+                const tx = targetX !== undefined ? targetX : width * (0.12 + Math.random() * 0.76);
+                const ty = targetY !== undefined ? targetY : height * (0.12 + Math.random() * 0.42);
+                const color = palette[Math.floor(Math.random() * palette.length)];
+
+                rockets.push({
+                    x: startX,
+                    y: startY,
+                    tx: tx,
+                    ty: ty,
+                    color: color,
+                    speed: 0.045 + Math.random() * 0.025,
+                    trail: []
+                });
+            }
+
+            function explode(x, y, color) {
+                playFireworkBoom();
+                const count = 45 + Math.floor(Math.random() * 30);
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                    const velocity = Math.random() * 4.5 + 1.5;
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * velocity,
+                        vy: Math.sin(angle) * velocity,
+                        alpha: 1,
+                        decay: Math.random() * 0.016 + 0.012,
+                        color: Math.random() > 0.2 ? color : "#FFFFFF",
+                        size: Math.random() * 2.4 + 1.1
+                    });
+                }
+            }
+
+            function burstShow(count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        launchRocket();
+                    }, i * 280);
+                }
+            }
+
+            function animate() {
+                // Soft trail fade
+                ctx.fillStyle = "rgba(8, 7, 18, 0.22)";
+                ctx.fillRect(0, 0, width, height);
+
+                // Draw twinkling stars
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.alpha += s.speed;
+                    if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 250, 220, ${Math.max(0, Math.min(1, s.alpha))})`;
+                    ctx.fill();
+                }
+
+                // Update & draw rockets
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    const r = rockets[i];
+                    r.trail.push({ x: r.x, y: r.y });
+                    if (r.trail.length > 6) r.trail.shift();
+
+                    r.x += (r.tx - r.x) * r.speed * 2.2;
+                    r.y += (r.ty - r.y) * r.speed * 2.2;
+
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = r.color;
+                    ctx.fill();
+
+                    const dist = Math.hypot(r.tx - r.x, r.ty - r.y);
+                    if (dist < 18) {
+                        explode(r.x, r.y, r.color);
+                        rockets.splice(i, 1);
+                    }
+                }
+
+                // Update & draw particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.045; // gravity
+                    p.vx *= 0.985; // drag
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Create small ripple/sparkle circle where user taps
+            function createSkyRipple(x, y) {
+                const ripple = document.createElement("div");
+                ripple.className = "sky-ripple";
+                ripple.style.left = x + "px";
+                ripple.style.top = y + "px";
+                document.body.appendChild(ripple);
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.parentNode.removeChild(ripple);
+                    }
+                }, 700);
+            }
+
+            // Handle click / touchstart anywhere on empty sky (works in all scenes)
+            let lastTouchTime = 0;
+
+            function handleSkyTap(x, y, target) {
+                // Ignore taps on buttons, greeting card, or elements marked .no-firework
+                if (target && target.closest("button, .card-content, .no-firework")) {
+                    return;
+                }
+                if (soundEnabled) initAudio();
+                createSkyRipple(x, y);
+                launchRocket(x, y);
+            }
+
+            document.addEventListener("touchstart", function (e) {
+                if (e.touches && e.touches.length > 0) {
+                    lastTouchTime = Date.now();
+                    const touch = e.touches[0];
+                    handleSkyTap(touch.clientX, touch.clientY, e.target);
+                }
+            }, { passive: true });
+
+            document.addEventListener("click", function (e) {
+                // Prevent duplicate firework on mobile devices that fire click after touchstart
+                if (Date.now() - lastTouchTime < 450) {
+                    return;
+                }
+                handleSkyTap(e.clientX, e.clientY, e.target);
+            });
+
+            window.addEventListener("resize", resizeCanvas);
+
+            // Auto launch fireworks periodically
+            setInterval(function () {
+                if (Math.random() < 0.85) {
+                    launchRocket();
+                }
+            }, 1300);
+
+            // ==========================================
+            // 3. Scene Management (3 Scenes)
+            // ==========================================
+            const scene1 = document.getElementById("scene1");
+            const scene2 = document.getElementById("scene2");
+            const scene3 = document.getElementById("scene3");
+            const countdownNum = document.getElementById("countdownNum");
+            const skipToScene2Btn = document.getElementById("skipToScene2Btn");
+            const openCardBtn = document.getElementById("openCardBtn");
+            const extraFireworksBtn = document.getElementById("extraFireworksBtn");
+            const replayBtn = document.getElementById("replayBtn");
+
+            let countdownTimer = null;
+
+            function showScene(targetScene) {
+                [scene1, scene2, scene3].forEach((sc) => {
+                    sc.classList.remove("active");
+                    sc.style.display = "none";
+                });
+                targetScene.style.display = "flex";
+                // Force reflow so CSS staggered animations replay cleanly every time
+                void targetScene.offsetWidth;
+                targetScene.classList.add("active");
+            }
+
+            function startScene1() {
+                if (countdownTimer) clearInterval(countdownTimer);
+                let seconds = 4;
+                countdownNum.textContent = seconds;
+                showScene(scene1);
+                burstShow(3);
+
+                countdownTimer = setInterval(function () {
+                    seconds -= 1;
+                    if (seconds > 0) {
+                        countdownNum.textContent = seconds;
+                    } else {
+                        clearInterval(countdownTimer);
+                        countdownTimer = null;
+                        goToScene2();
+                    }
+                }, 1000);
+            }
+
+            function goToScene2() {
+                if (countdownTimer) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+                showScene(scene2);
+                burstShow(5);
+                playSparkleChime();
+            }
+
+            function goToScene3() {
+                showScene(scene3);
+                burstShow(4);
+                playSparkleChime();
+            }
+
+            skipToScene2Btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                if (soundEnabled) initAudio();
+                goToScene2();
+            });
+
+            openCardBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                if (soundEnabled) initAudio();
+                goToScene3();
+            });
+
+            extraFireworksBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                if (soundEnabled) initAudio();
+                // จุดพลุรัวๆ 10 ลูกต่อเนื่องกันแบบสุ่มตำแหน่งและสีสันสดใส
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        launchRocket();
+                    }, i * 160);
+                }
+                playSparkleChime();
+            });
+
+            replayBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                if (soundEnabled) initAudio();
+                startScene1();
+            });
+
+            // Initialize App safely
+            resizeCanvas();
+            animate();
+            startScene1();
+        })();
+    </script>
+    <!-- Tenor GIF Embed Script -->
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
